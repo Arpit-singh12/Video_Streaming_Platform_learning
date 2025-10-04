@@ -14,4 +14,15 @@ app.use(express.urlencoded({extended : true}))
 app.use(express.static("public"))
 app.use(cookieParser())
 
-export default app;
+// routes import..
+import userRouter from "./routes/user.route.js";
+
+//routes declaration...
+app.use("/api/v1/user", userRouter);   // route will be like http://localhost:8000/api/v1/user/register
+
+
+app.get('/', (req, res) => {
+    res.send("Server is running...");
+})
+
+export { app };
